@@ -1,0 +1,26 @@
+{
+	"name": "SqlServer_multiple_dp_parametrization",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"parameters": {
+			"linked_Pdatabase": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "SqlServer",
+		"typeProperties": {
+			"server": "DESKTOP-M0ICTFE\\SQLEXPRESS",
+			"database": "@{linkedService().linked_Pdatabase}",
+			"encrypt": "optional",
+			"trustServerCertificate": false,
+			"authenticationType": "SQL",
+			"userName": "Shatahar",
+			"encryptedCredential": "eyJDcmVkZW50aWFsSWQiOiJiMDM4NTQxNC00Yjg5LTQ1ZTAtYWJhOS00NTdlMjdiNGY4OWYiLCJWZXJzaW9uIjoiMi4wIiwiQ2xhc3NUeXBlIjoiTWljcm9zb2Z0LkRhdGFQcm94eS5Db3JlLkludGVyU2VydmljZURhdGFDb250cmFjdC5DcmVkZW50aWFsU1UwNkNZMTQifQ=="
+		},
+		"connectVia": {
+			"referenceName": "shatahar-computer",
+			"type": "IntegrationRuntimeReference"
+		}
+	}
+}

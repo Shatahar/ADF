@@ -1,0 +1,102 @@
+{
+	"name": "paramater_adls_adls",
+	"properties": {
+		"activities": [
+			{
+				"name": "paramater_adls_adls",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "DelimitedTextSource",
+						"storeSettings": {
+							"type": "AzureBlobFSReadSettings",
+							"recursive": true,
+							"enablePartitionDiscovery": false
+						},
+						"formatSettings": {
+							"type": "DelimitedTextReadSettings"
+						}
+					},
+					"sink": {
+						"type": "DelimitedTextSink",
+						"storeSettings": {
+							"type": "AzureBlobFSWriteSettings"
+						},
+						"formatSettings": {
+							"type": "DelimitedTextWriteSettings",
+							"quoteAllText": true,
+							"fileExtension": ".txt"
+						}
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "ADLS_SOURCEPARAM",
+						"type": "DatasetReference",
+						"parameters": {
+							"PDSsourcefolder": {
+								"value": "@pipeline().parameters.psourcefolder",
+								"type": "Expression"
+							},
+							"PDSsourcefile": {
+								"value": "@pipeline().parameters.psourcefile",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "ADLS_PARAM_TARGET",
+						"type": "DatasetReference",
+						"parameters": {
+							"pdstarget_folder": {
+								"value": "@pipeline().parameters.ptargetfolder",
+								"type": "Expression"
+							},
+							"pdstarget_file": {
+								"value": "@pipeline().parameters.ptargetfile",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			}
+		],
+		"parameters": {
+			"psourcefolder": {
+				"type": "string"
+			},
+			"psourcefile": {
+				"type": "string"
+			},
+			"ptargetfolder": {
+				"type": "string"
+			},
+			"ptargetfile": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-12-17T15:31:20Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

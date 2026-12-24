@@ -1,0 +1,118 @@
+{
+	"name": "parameritization_server_database_sql_to_sql",
+	"properties": {
+		"activities": [
+			{
+				"name": "Copy data1",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlServerSink",
+						"writeBehavior": "insert",
+						"sqlWriterUseTableLock": false
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SqlServerTable4",
+						"type": "DatasetReference",
+						"parameters": {
+							"Ds_SourceServerName": {
+								"value": "@pipeline().parameters.Psource_servername",
+								"type": "Expression"
+							},
+							"Ds_SourceDatabase": {
+								"value": "@pipeline().parameters.Psource_database",
+								"type": "Expression"
+							},
+							"Ds_SourceSchema": {
+								"value": "@pipeline().parameters.Psource_schema",
+								"type": "Expression"
+							},
+							"Ds_SourceTable": {
+								"value": "@pipeline().parameters.Psource_tablename",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "SqlServerTable5",
+						"type": "DatasetReference",
+						"parameters": {
+							"DstargetServer": {
+								"value": "@pipeline().parameters.Ptarget_servername",
+								"type": "Expression"
+							},
+							"Dstarget_database": {
+								"value": "@pipeline().parameters.Ptarget_database",
+								"type": "Expression"
+							},
+							"Dstarget_Schema": {
+								"value": "@pipeline().parameters.Ptarget_schema",
+								"type": "Expression"
+							},
+							"Dstarget_table": {
+								"value": "@pipeline().parameters.Ptarget_table",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			}
+		],
+		"parameters": {
+			"Psource_servername": {
+				"type": "string"
+			},
+			"Psource_database": {
+				"type": "string"
+			},
+			"Psource_schema": {
+				"type": "string"
+			},
+			"Psource_tablename": {
+				"type": "string"
+			},
+			"Ptarget_servername": {
+				"type": "string"
+			},
+			"Ptarget_database": {
+				"type": "string"
+			},
+			"Ptarget_schema": {
+				"type": "string"
+			},
+			"Ptarget_table": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-12-22T13:25:09Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

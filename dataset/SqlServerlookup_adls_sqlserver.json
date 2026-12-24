@@ -1,0 +1,31 @@
+{
+	"name": "SqlServerlookup_adls_sqlserver",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SqlServer_practicedatbase",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"Pschema": {
+				"type": "string"
+			},
+			"ptable": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": {
+				"value": "@dataset().Pschema",
+				"type": "Expression"
+			},
+			"table": {
+				"value": "@dataset().ptable",
+				"type": "Expression"
+			}
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

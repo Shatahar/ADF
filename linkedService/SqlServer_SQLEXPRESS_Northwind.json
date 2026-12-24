@@ -1,0 +1,21 @@
+{
+	"name": "SqlServer_SQLEXPRESS_Northwind",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"annotations": [],
+		"type": "SqlServer",
+		"typeProperties": {
+			"server": "DESKTOP-M0ICTFE\\SQLEXPRESS",
+			"database": "Northwind",
+			"encrypt": "optional",
+			"trustServerCertificate": false,
+			"authenticationType": "SQL",
+			"userName": "Shatahar",
+			"encryptedCredential": "eyJDcmVkZW50aWFsSWQiOiI4MmE0OGE3MC1kZjMwLTRmMGUtYjFiNi0wYzhhMGIxY2IxMzYiLCJWZXJzaW9uIjoiMi4wIiwiQ2xhc3NUeXBlIjoiTWljcm9zb2Z0LkRhdGFQcm94eS5Db3JlLkludGVyU2VydmljZURhdGFDb250cmFjdC5DcmVkZW50aWFsU1UwNkNZMTQifQ=="
+		},
+		"connectVia": {
+			"referenceName": "shatahar-computer",
+			"type": "IntegrationRuntimeReference"
+		}
+	}
+}

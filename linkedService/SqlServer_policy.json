@@ -1,0 +1,21 @@
+{
+	"name": "SqlServer_policy",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"annotations": [],
+		"type": "SqlServer",
+		"typeProperties": {
+			"server": "DESKTOP-M0ICTFE\\SQLEXPRESS",
+			"database": "preactice",
+			"encrypt": "optional",
+			"trustServerCertificate": false,
+			"authenticationType": "SQL",
+			"userName": "Shatahar",
+			"encryptedCredential": "eyJDcmVkZW50aWFsSWQiOiI0MTQ3YzI5Zi05YzY0LTRmZmQtYWY2NC1kYzM5NGZiY2YyNzEiLCJWZXJzaW9uIjoiMi4wIiwiQ2xhc3NUeXBlIjoiTWljcm9zb2Z0LkRhdGFQcm94eS5Db3JlLkludGVyU2VydmljZURhdGFDb250cmFjdC5DcmVkZW50aWFsU1UwNkNZMTQifQ=="
+		},
+		"connectVia": {
+			"referenceName": "shatahar-computer",
+			"type": "IntegrationRuntimeReference"
+		}
+	}
+}

@@ -1,0 +1,16 @@
+{
+	"name": "PracticeDataFctory",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "58a5acbc-31f0-4784-a780-54c048102bfb",
+		"tenantId": "d11df1d5-d08f-4188-ada8-37e6ae84c22d"
+	}
+}

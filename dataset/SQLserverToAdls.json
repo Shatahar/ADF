@@ -1,0 +1,17 @@
+{
+	"name": "SQLserverToAdls",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SQL_SERVER_TO_ADLS",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "agent"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

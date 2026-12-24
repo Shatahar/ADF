@@ -1,0 +1,43 @@
+{
+	"name": "Json1",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_AzureDataLakeStorage2",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "Json",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "Source_Target.json",
+				"folderPath": "sourcefiles",
+				"fileSystem": "mycontainer"
+			}
+		},
+		"schema": {
+			"type": "object",
+			"properties": {
+				"Source_Container_name": {
+					"type": "string"
+				},
+				"Source_folder_name": {
+					"type": "string"
+				},
+				"Source_file_name": {
+					"type": "string"
+				},
+				"Target_Container_name": {
+					"type": "string"
+				},
+				"Target_folder_name": {
+					"type": "string"
+				},
+				"Target_file_name": {
+					"type": "string"
+				}
+			}
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

@@ -1,0 +1,40 @@
+{
+	"name": "SqlServerTable2",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SqlServer_multiple_dp_parametrization",
+			"type": "LinkedServiceReference",
+			"parameters": {
+				"linked_Pdatabase": {
+					"value": "@dataset().DsSourceDatabase",
+					"type": "Expression"
+				}
+			}
+		},
+		"parameters": {
+			"DsSourceDatabase": {
+				"type": "string"
+			},
+			"DsSourceSchema": {
+				"type": "string"
+			},
+			"DsSourcetable": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": {
+				"value": "@dataset().DsSourceSchema",
+				"type": "Expression"
+			},
+			"table": {
+				"value": "@dataset().DsSourcetable",
+				"type": "Expression"
+			}
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

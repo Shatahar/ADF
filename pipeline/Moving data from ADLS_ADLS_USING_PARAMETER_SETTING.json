@@ -1,0 +1,103 @@
+{
+	"name": "Moving data from ADLS_ADLS_USING_PARAMETER_SETTING",
+	"properties": {
+		"activities": [
+			{
+				"name": "Copy data1",
+				"description": "Making parameter for container, folder, file\nso each time we need to give a Input at the time of debug.",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "BinarySource",
+						"storeSettings": {
+							"type": "AzureBlobFSReadSettings",
+							"recursive": true
+						},
+						"formatSettings": {
+							"type": "BinaryReadSettings"
+						}
+					},
+					"sink": {
+						"type": "BinarySink",
+						"storeSettings": {
+							"type": "AzureBlobFSWriteSettings"
+						}
+					},
+					"enableStaging": false
+				},
+				"inputs": [
+					{
+						"referenceName": "Binary1",
+						"type": "DatasetReference",
+						"parameters": {
+							"DsSourceContainer": {
+								"value": "@pipeline().parameters.pSourceContainer",
+								"type": "Expression"
+							},
+							"DsSourceFolder": {
+								"value": "@pipeline().parameters.pSourceFolder",
+								"type": "Expression"
+							},
+							"DsSourceFile": {
+								"value": "@pipeline().parameters.pSourceFile",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "Binary2",
+						"type": "DatasetReference",
+						"parameters": {
+							"DsTargetContainer": {
+								"value": "@pipeline().parameters.pTargerContainer",
+								"type": "Expression"
+							},
+							"DsTargetFolder": {
+								"value": "@pipeline().parameters.pTargetFolder",
+								"type": "Expression"
+							},
+							"DsTargetFile": {
+								"value": "@pipeline().parameters.pTargetFile",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			}
+		],
+		"parameters": {
+			"pSourceContainer": {
+				"type": "string"
+			},
+			"pSourceFolder": {
+				"type": "string"
+			},
+			"pSourceFile": {
+				"type": "string"
+			},
+			"pTargerContainer": {
+				"type": "string"
+			},
+			"pTargetFolder": {
+				"type": "string"
+			},
+			"pTargetFile": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-12-21T10:50:08Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

@@ -1,0 +1,6 @@
+{
+	"name": "my-sql",
+	"properties": {
+		"type": "SelfHosted"
+	}
+}

@@ -1,0 +1,25 @@
+{
+	"name": "SqlServer_for_each",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SqlServer_SQLEXPRESS_Northwind",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"pTabllename": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": {
+				"value": "@dataset().pTabllename",
+				"type": "Expression"
+			}
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

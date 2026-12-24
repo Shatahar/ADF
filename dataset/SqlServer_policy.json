@@ -1,0 +1,38 @@
+{
+	"name": "SqlServer_policy",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SqlServer_SQLEXPRESS_Northwind",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [
+			{
+				"name": "Policy_ID",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Customer_ID",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Policy_Type",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Premium_Amount",
+				"type": "nvarchar"
+			},
+			{
+				"name": "Start_Date",
+				"type": "nvarchar"
+			}
+		],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "policy"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}
