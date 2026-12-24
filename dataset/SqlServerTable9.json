@@ -1,0 +1,17 @@
+{
+	"name": "SqlServerTable9",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SqlServer_SQLEXPRESS_Northwind",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "shatahar"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

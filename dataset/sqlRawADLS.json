@@ -1,0 +1,42 @@
+{
+	"name": "sqlRawADLS",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SQL_RAW_ADLS",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": "invoice.csv",
+				"folderPath": "row files/data",
+				"fileSystem": "mycontainer"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "Claim_ID",
+				"type": "String"
+			},
+			{
+				"name": "Policy_ID",
+				"type": "String"
+			},
+			{
+				"name": "Claim_Amount",
+				"type": "String"
+			},
+			{
+				"name": "Claim_Date",
+				"type": "String"
+			}
+		]
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

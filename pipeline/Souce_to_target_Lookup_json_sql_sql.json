@@ -1,0 +1,149 @@
+{
+	"name": "Souce_to_target_Lookup_json_sql_sql",
+	"properties": {
+		"activities": [
+			{
+				"name": "Lookup1",
+				"description": "DESKTOP-M0ICTFE\\SQLEXPRESS\nthe above server is putting error....so\ngiving one more slash between will solve the issue\n\nDESKTOP-M0ICTFE\\\\SQLEXPRESS",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "JsonSource",
+						"storeSettings": {
+							"type": "AzureBlobFSReadSettings",
+							"recursive": true,
+							"enablePartitionDiscovery": false
+						},
+						"formatSettings": {
+							"type": "JsonReadSettings"
+						}
+					},
+					"dataset": {
+						"referenceName": "Json2",
+						"type": "DatasetReference"
+					},
+					"firstRowOnly": false
+				}
+			},
+			{
+				"name": "ForEach1",
+				"type": "ForEach",
+				"dependsOn": [
+					{
+						"activity": "Lookup1",
+						"dependencyConditions": [
+							"Succeeded"
+						]
+					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('Lookup1').output.value",
+						"type": "Expression"
+					},
+					"isSequential": true,
+					"activities": [
+						{
+							"name": "Copy data1",
+							"type": "Copy",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "SqlServerSource",
+									"queryTimeout": "02:00:00",
+									"partitionOption": "None"
+								},
+								"sink": {
+									"type": "SqlServerSink",
+									"writeBehavior": "insert",
+									"sqlWriterUseTableLock": false
+								},
+								"enableStaging": false,
+								"translator": {
+									"type": "TabularTranslator",
+									"typeConversion": true,
+									"typeConversionSettings": {
+										"allowDataTruncation": true,
+										"treatBooleanAsNumber": false
+									}
+								}
+							},
+							"inputs": [
+								{
+									"referenceName": "SqlServerTable6",
+									"type": "DatasetReference",
+									"parameters": {
+										"DsSourceServer_Name": {
+											"value": "@item().Psource_servername",
+											"type": "Expression"
+										},
+										"Dssource_database": {
+											"value": "@item().Psource_database",
+											"type": "Expression"
+										},
+										"Dssource_Schema": {
+											"value": "@item().Psource_schema",
+											"type": "Expression"
+										},
+										"Dssource_Table": {
+											"value": "@item().Psource_tablename",
+											"type": "Expression"
+										}
+									}
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "SqlServerTable7",
+									"type": "DatasetReference",
+									"parameters": {
+										"DsTargetServer_Name": {
+											"value": "@item().Ptarget_servername",
+											"type": "Expression"
+										},
+										"DsTarget_Database": {
+											"value": "@item().Ptarget_database",
+											"type": "Expression"
+										},
+										"DsTarget_Schema": {
+											"value": "@item().Ptarget_schema",
+											"type": "Expression"
+										},
+										"DsTarget_Table": {
+											"value": "@item().Ptarget_table",
+											"type": "Expression"
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			}
+		],
+		"folder": {
+			"name": "Lookup"
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-12-22T14:42:32Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

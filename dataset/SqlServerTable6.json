@@ -1,0 +1,47 @@
+{
+	"name": "SqlServerTable6",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "Server_database_parameterization_sql_sql",
+			"type": "LinkedServiceReference",
+			"parameters": {
+				"Linkedpserver_name": {
+					"value": "@dataset().DsSourceServer_Name",
+					"type": "Expression"
+				},
+				"Linkedpdatabase_name": {
+					"value": "@dataset().Dssource_database",
+					"type": "Expression"
+				}
+			}
+		},
+		"parameters": {
+			"DsSourceServer_Name": {
+				"type": "string"
+			},
+			"Dssource_database": {
+				"type": "string"
+			},
+			"Dssource_Schema": {
+				"type": "string"
+			},
+			"Dssource_Table": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": {
+				"value": "@dataset().Dssource_Schema",
+				"type": "Expression"
+			},
+			"table": {
+				"value": "@dataset().Dssource_Table",
+				"type": "Expression"
+			}
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

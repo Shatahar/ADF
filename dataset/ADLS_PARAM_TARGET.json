@@ -1,0 +1,56 @@
+{
+	"name": "ADLS_PARAM_TARGET",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_AzureDataLakeStorage2",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"pdstarget_folder": {
+				"type": "string"
+			},
+			"pdstarget_file": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": {
+					"value": "@dataset().pdstarget_file",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().pdstarget_folder",
+					"type": "Expression"
+				},
+				"fileSystem": "mycontainer"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "Claim_ID",
+				"type": "String"
+			},
+			{
+				"name": "Policy_ID",
+				"type": "String"
+			},
+			{
+				"name": "Claim_Amount",
+				"type": "String"
+			},
+			{
+				"name": "Claim_Date",
+				"type": "String"
+			}
+		]
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

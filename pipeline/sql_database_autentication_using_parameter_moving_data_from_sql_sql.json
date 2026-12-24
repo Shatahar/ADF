@@ -1,0 +1,106 @@
+{
+	"name": "sql_database_autentication_using_parameter_moving_data_from_sql_sql",
+	"properties": {
+		"activities": [
+			{
+				"name": "Copy data1",
+				"description": "1.parameter set for database , schema, table name\n2. and at the time of creating a linked service......\nParameter for Database name\nand also make parameter for server name",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"sink": {
+						"type": "SqlServerSink",
+						"writeBehavior": "insert",
+						"sqlWriterUseTableLock": false,
+						"tableOption": "autoCreate"
+					},
+					"enableStaging": false,
+					"translator": {
+						"type": "TabularTranslator",
+						"typeConversion": true,
+						"typeConversionSettings": {
+							"allowDataTruncation": true,
+							"treatBooleanAsNumber": false
+						}
+					}
+				},
+				"inputs": [
+					{
+						"referenceName": "SqlServerTable2",
+						"type": "DatasetReference",
+						"parameters": {
+							"DsSourceDatabase": {
+								"value": "@pipeline().parameters.psource_database",
+								"type": "Expression"
+							},
+							"DsSourceSchema": {
+								"value": "@pipeline().parameters.psource_schema",
+								"type": "Expression"
+							},
+							"DsSourcetable": {
+								"value": "@pipeline().parameters.psource_table",
+								"type": "Expression"
+							}
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "SqlServerTable3",
+						"type": "DatasetReference",
+						"parameters": {
+							"DsTargetDatabase": {
+								"value": "@pipeline().parameters.ptarget_database",
+								"type": "Expression"
+							},
+							"DsTargetSchema": {
+								"value": "@pipeline().parameters.ptarget_schema",
+								"type": "Expression"
+							},
+							"DsTargetTable": {
+								"value": "@pipeline().parameters.ptarget_table",
+								"type": "Expression"
+							}
+						}
+					}
+				]
+			}
+		],
+		"parameters": {
+			"psource_database": {
+				"type": "string"
+			},
+			"psource_schema": {
+				"type": "string"
+			},
+			"psource_table": {
+				"type": "string"
+			},
+			"ptarget_database": {
+				"type": "string"
+			},
+			"ptarget_schema": {
+				"type": "string"
+			},
+			"ptarget_table": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-12-21T17:09:38Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

@@ -1,0 +1,46 @@
+{
+	"name": "AWSS3Data_policy",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "AmazonS3",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "DelimitedText",
+		"typeProperties": {
+			"location": {
+				"type": "AmazonS3Location",
+				"bucketName": "insurancedata-051133077252-ap-southeast-2-an",
+				"folderPath": "Archived old data",
+				"fileName": "policies_yyyymmdd.csv"
+			},
+			"columnDelimiter": ",",
+			"escapeChar": "\\",
+			"firstRowAsHeader": true,
+			"quoteChar": "\""
+		},
+		"schema": [
+			{
+				"name": "Policy_ID",
+				"type": "String"
+			},
+			{
+				"name": "Customer_ID",
+				"type": "String"
+			},
+			{
+				"name": "Policy_Type",
+				"type": "String"
+			},
+			{
+				"name": "Premium_Amount",
+				"type": "String"
+			},
+			{
+				"name": "Start_Date",
+				"type": "String"
+			}
+		]
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

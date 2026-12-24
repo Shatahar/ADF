@@ -1,0 +1,40 @@
+{
+	"name": "Binary1",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_AzureDataLakeStorage2",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"DsSourceContainer": {
+				"type": "string"
+			},
+			"DsSourceFolder": {
+				"type": "string"
+			},
+			"DsSourceFile": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Binary",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": {
+					"value": "@dataset().DsSourceFile",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().DsSourceFolder",
+					"type": "Expression"
+				},
+				"fileSystem": {
+					"value": "@dataset().DsSourceContainer",
+					"type": "Expression"
+				}
+			}
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

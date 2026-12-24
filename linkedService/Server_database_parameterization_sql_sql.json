@@ -1,0 +1,29 @@
+{
+	"name": "Server_database_parameterization_sql_sql",
+	"type": "Microsoft.DataFactory/factories/linkedservices",
+	"properties": {
+		"parameters": {
+			"Linkedpserver_name": {
+				"type": "string"
+			},
+			"Linkedpdatabase_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "SqlServer",
+		"typeProperties": {
+			"server": "@{linkedService().Linkedpserver_name}",
+			"database": "@{linkedService().Linkedpdatabase_name}",
+			"encrypt": "optional",
+			"trustServerCertificate": false,
+			"authenticationType": "SQL",
+			"userName": "Shatahar",
+			"encryptedCredential": "eyJDcmVkZW50aWFsSWQiOiIwNWVkYzk4Mi01ZWE0LTQ1MDItYWE1MC04ZTNkOWIyN2JhMDQiLCJWZXJzaW9uIjoiMi4wIiwiQ2xhc3NUeXBlIjoiTWljcm9zb2Z0LkRhdGFQcm94eS5Db3JlLkludGVyU2VydmljZURhdGFDb250cmFjdC5DcmVkZW50aWFsU1UwNkNZMTQifQ=="
+		},
+		"connectVia": {
+			"referenceName": "shatahar-computer",
+			"type": "IntegrationRuntimeReference"
+		}
+	}
+}

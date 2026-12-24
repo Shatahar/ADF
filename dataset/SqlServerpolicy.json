@@ -1,0 +1,17 @@
+{
+	"name": "SqlServerpolicy",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SqlServer_policy",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "dbo",
+			"table": "policy"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

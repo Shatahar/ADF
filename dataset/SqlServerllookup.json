@@ -1,0 +1,31 @@
+{
+	"name": "SqlServerllookup",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SqlServer_SQLEXPRESS_Northwind",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"PSCHEMA": {
+				"type": "string"
+			},
+			"PTABLENAME": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": {
+				"value": "@dataset().PSCHEMA",
+				"type": "Expression"
+			},
+			"table": {
+				"value": "@dataset().PTABLENAME",
+				"type": "Expression"
+			}
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

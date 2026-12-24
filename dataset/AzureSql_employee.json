@@ -1,0 +1,17 @@
+{
+	"name": "AzureSql_employee",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "SQL_SERVER_TO_ADLS",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": "do",
+			"table": "employee"
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}
