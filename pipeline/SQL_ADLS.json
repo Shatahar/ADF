@@ -29,7 +29,8 @@
 							"DsSchemaName": "edcsrcmetadata",
 							"DsTableName": "srcEdcClintrailToLandControl"
 						}
-					}
+					},
+					"firstRowOnly": false
 				}
 			}
 		],
