@@ -1,0 +1,46 @@
+{
+	"name": "ds_SqlServerTablesParam",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ds_SqlServerTablesParam",
+			"type": "LinkedServiceReference",
+			"parameters": {
+				"pLsServerName": {
+					"value": "@dataset().DsServerName",
+					"type": "Expression"
+				},
+				"pLsDatabasename": {
+					"value": "@dataset().DsDatabaseName",
+					"type": "Expression"
+				}
+			}
+		},
+		"parameters": {
+			"DsServerName": {
+				"type": "string"
+			},
+			"DsDatabaseName": {
+				"type": "string"
+			},
+			"DsSchemaName": {
+				"type": "string"
+			},
+			"DsTableName": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "SqlServerTable",
+		"schema": [],
+		"typeProperties": {
+			"schema": {
+				"value": "@dataset().DsSchemaName",
+				"type": "Expression"
+			},
+			"table": {
+				"value": "@dataset().DsTableName",
+				"type": "Expression"
+			}
+		}
+	}
+}

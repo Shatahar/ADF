@@ -1,0 +1,41 @@
+{
+	"name": "SQL_ADLS",
+	"properties": {
+		"activities": [
+			{
+				"name": "LookupSQLServerControlTable",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "SqlServerSource",
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "ds_SqlServerTablesParam",
+						"type": "DatasetReference",
+						"parameters": {
+							"DsServerName": "DESKTOP-M0ICTFE\\SQLEXPRESS",
+							"DsDatabaseName": "dev_clintrail_edc_src",
+							"DsSchemaName": "edcsrcmetadata",
+							"DsTableName": "srcEdcClintrailToLandControl"
+						}
+					}
+				}
+			}
+		],
+		"folder": {
+			"name": "dev_clintrail/sqlserverSrc_ADLSGen2Landing"
+		},
+		"annotations": []
+	}
+}
