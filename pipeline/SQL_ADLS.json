@@ -192,7 +192,7 @@
 							}
 						},
 						{
-							"name": "Stored procedure1",
+							"name": "Stored_procedureUpdateMxModifiedDt",
 							"type": "SqlServerStoredProcedure",
 							"dependsOn": [
 								{
@@ -204,12 +204,35 @@
 							],
 							"policy": {
 								"timeout": "0.12:00:00",
-								"retry": 0,
+								"retry": 3,
 								"retryIntervalInSeconds": 30,
 								"secureOutput": false,
 								"secureInput": false
 							},
-							"userProperties": []
+							"userProperties": [],
+							"typeProperties": {
+								"storedProcedureName": "[edcsrcmetadata].[usp_UpdateMxWatermark]",
+								"storedProcedureParameters": {
+									"MetadataId": {
+										"value": {
+											"value": "@item().MetadataId",
+											"type": "Expression"
+										},
+										"type": "Int32"
+									},
+									"NewWatermarkValue": {
+										"value": {
+											"value": "@activity('LookupGetMaxMetaData').output.firstRow.NewWatermark",
+											"type": "Expression"
+										},
+										"type": "Datetime"
+									}
+								}
+							},
+							"linkedServiceName": {
+								"referenceName": "SqlServer1_dev_clinal_trial",
+								"type": "LinkedServiceReference"
+							}
 						}
 					]
 				}
