@@ -50,7 +50,168 @@
 						"value": "@activity('LookupSQLServerControlTable').output.value",
 						"type": "Expression"
 					},
-					"isSequential": true
+					"isSequential": true,
+					"activities": [
+						{
+							"name": "Copydata_sqlserver_landing",
+							"type": "Copy",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 3,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "SqlServerSource",
+									"sqlReaderQuery": {
+										"value": "@if(equals(item().IngestionType,'Incremental'),\nconcat('select * from' ,item().SrcSchemaName,'.',item().SrctableName,'where',coalesce(item().WatermarkColName,''),\n'>''',coalesce(string(item().WatermarkColValue),''),''''),\nconcat('select * from',item().SrcSchemaName,'.',item().SrcTableName))",
+										"type": "Expression"
+									},
+									"queryTimeout": "02:00:00",
+									"partitionOption": "None"
+								},
+								"sink": {
+									"type": "ParquetSink",
+									"storeSettings": {
+										"type": "AzureBlobFSWriteSettings"
+									},
+									"formatSettings": {
+										"type": "ParquetWriteSettings"
+									}
+								},
+								"enableStaging": false,
+								"translator": {
+									"type": "TabularTranslator",
+									"typeConversion": true,
+									"typeConversionSettings": {
+										"allowDataTruncation": true,
+										"treatBooleanAsNumber": false
+									}
+								}
+							},
+							"inputs": [
+								{
+									"referenceName": "ds_SqlServerTablesParam",
+									"type": "DatasetReference",
+									"parameters": {
+										"DsServerName": {
+											"value": "@item().SrcServerName",
+											"type": "Expression"
+										},
+										"DsDatabaseName": {
+											"value": "@item().SrcDatabaseName",
+											"type": "Expression"
+										},
+										"DsSchemaName": {
+											"value": "@item().SrcSchemaName",
+											"type": "Expression"
+										},
+										"DsTableName": {
+											"value": "@item().SrcTableName",
+											"type": "Expression"
+										}
+									}
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "Parquet1",
+									"type": "DatasetReference",
+									"parameters": {
+										"DsContaner": {
+											"value": "@item().LandingContainerName",
+											"type": "Expression"
+										},
+										"DsFolder": {
+											"value": "@concat(item().SrcSchema,'/',item().SrcTableName,'ingest_date=',\nformatDateTime(utcNow(),'yyyy=mm-dd'))",
+											"type": "Expression"
+										},
+										"DsfileName": {
+											"value": "@concat(item().SrcTableName,'_',formatDateTime(utcNow(),\n'yyyyMMDDHHmmss'),'.parquet')",
+											"type": "Expression"
+										}
+									}
+								}
+							]
+						},
+						{
+							"name": "LookupGetMaxMetaData",
+							"type": "Lookup",
+							"dependsOn": [
+								{
+									"activity": "Copydata_sqlserver_landing",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 3,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "SqlServerSource",
+									"sqlReaderQuery": {
+										"value": "@concat('select max([',coalesce(item().WatermarkColName,\n'MODIFIED_TS'),'])AS NewWatermark FROM ',item().SrcSchemaName,\n'.',item().SrcTableName)",
+										"type": "Expression"
+									},
+									"queryTimeout": "02:00:00",
+									"partitionOption": "None"
+								},
+								"dataset": {
+									"referenceName": "ds_SqlServerTablesParam",
+									"type": "DatasetReference",
+									"parameters": {
+										"DsServerName": {
+											"value": "@item().SrcServerName",
+											"type": "Expression"
+										},
+										"DsDatabaseName": {
+											"value": "@item().SrcDatabaseName",
+											"type": "Expression"
+										},
+										"DsSchemaName": {
+											"value": "@item().SrcSchemaName",
+											"type": "Expression"
+										},
+										"DsTableName": {
+											"value": "@item().SrcTableName",
+											"type": "Expression"
+										}
+									}
+								}
+							}
+						},
+						{
+							"name": "Stored procedure1",
+							"type": "SqlServerStoredProcedure",
+							"dependsOn": [
+								{
+									"activity": "LookupGetMaxMetaData",
+									"dependencyConditions": [
+										"Succeeded"
+									]
+								}
+							],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": []
+						}
+					]
 				}
 			}
 		],

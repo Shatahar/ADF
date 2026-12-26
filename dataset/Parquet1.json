@@ -1,0 +1,41 @@
+{
+	"name": "Parquet1",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "ls_AzureDataLakeStorage2",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"DsContaner": {
+				"type": "string"
+			},
+			"DsFolder": {
+				"type": "string"
+			},
+			"DsfileName": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "Parquet",
+		"typeProperties": {
+			"location": {
+				"type": "AzureBlobFSLocation",
+				"fileName": {
+					"value": "@dataset().DsfileName",
+					"type": "Expression"
+				},
+				"folderPath": {
+					"value": "@dataset().DsFolder",
+					"type": "Expression"
+				},
+				"fileSystem": {
+					"value": "@dataset().DsContaner",
+					"type": "Expression"
+				}
+			},
+			"compressionCodec": "snappy"
+		},
+		"schema": []
+	}
+}
