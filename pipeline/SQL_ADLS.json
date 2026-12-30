@@ -68,7 +68,7 @@
 								"source": {
 									"type": "SqlServerSource",
 									"sqlReaderQuery": {
-										"value": "@if(equals(item().IngestionType,'Incremental'),\nconcat('select * from' ,item().SrcSchemaName,'.',item().SrctableName,'where',coalesce(item().WatermarkColName,''),\n'>''',coalesce(string(item().WatermarkColValue),''),''''),\nconcat('select * from',item().SrcSchemaName,'.',item().SrcTableName))",
+										"value": "@if(equals(item().IngestionType,'Incremental'),\nconcat('select * from ', item().SrcSchemaName, '.', item().SrcTableName,\n       ' where ', coalesce(item().WatermarkColName,'MODIFIED_TS'),\n       ' > ''', coalesce(string(item().WatermarkColValue),'1900-01-01T00:00:00'), ''''),\nconcat('select * from ', item().SrcSchemaName, '.', item().SrcTableName))",
 										"type": "Expression"
 									},
 									"queryTimeout": "02:00:00",
